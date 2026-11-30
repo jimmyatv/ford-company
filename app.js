@@ -420,29 +420,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const day = belgradeNow.getDay(); // 0 = Nedelja, 1-5 = Pon-Pet, 6 = Subota
     const totalMinutes = belgradeNow.getHours() * 60 + belgradeNow.getMinutes();
 
+    const openWeekday = 8 * 60 + 30;  // 08:30
+    const closeWeekday = 16 * 60 + 30; // 16:30
+
     let isOpen = false;
-    let hoursLabel = 'Radno vreme 08–17h';
+    let hoursLabel = 'Radno vreme 08:30–16:30';
 
     if (day >= 1 && day <= 5) {
-      isOpen = totalMinutes >= 8 * 60 && totalMinutes < 17 * 60;
+      isOpen = totalMinutes >= openWeekday && totalMinutes < closeWeekday;
       hoursLabel = isOpen
-        ? 'Radno vreme 08–17h'
-        : totalMinutes < 8 * 60
-        ? 'Otvaramo danas u 08h'
+        ? 'Radno vreme 08:30–16:30'
+        : totalMinutes < openWeekday
+        ? 'Otvaramo danas u 08:30'
         : day === 5
         ? 'Otvaramo u subotu u 08h'
-        : 'Otvaramo sutra u 08h';
+        : 'Otvaramo sutra u 08:30';
     } else if (day === 6) {
       isOpen = totalMinutes >= 8 * 60 && totalMinutes < 14 * 60;
       hoursLabel = isOpen
         ? 'Subotom 08–14h'
         : totalMinutes < 8 * 60
         ? 'Otvaramo danas u 08h'
-        : 'Otvaramo u ponedeljak u 08h';
+        : 'Otvaramo u ponedeljak u 08:30';
     } else {
       // Nedelja
       isOpen = false;
-      hoursLabel = 'Otvaramo u ponedeljak u 08h';
+      hoursLabel = 'Otvaramo u ponedeljak u 08:30';
     }
 
     statusEl.classList.toggle('is-closed', !isOpen);
